@@ -209,9 +209,8 @@ class _LoginScreenState extends State<LoginScreen> {
                           ),
                           TextButton(
                             onPressed: () {
-                              _showDialog(
-                                context,
-                                'Create a new account (Sign Up demo).',
+                              di.AppGetIt.navigationService.navigateTo(
+                                '/register',
                               );
                             },
                             style: TextButton.styleFrom(

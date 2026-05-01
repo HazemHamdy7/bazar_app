@@ -3,9 +3,9 @@ import 'package:flutter/material.dart';
 import '../../feature/spalsh/splash_screen.dart';
 import '../../feature/auth/presentation/pages/login_screen.dart';
 import '../../feature/auth/presentation/pages/register_screen.dart';
-import '../../feature/home/pages/home_screen.dart';
+import '../../feature/home/presentation/screen/home_screen.dart';
 
-import '../../feature/profile/pages/profile_screen.dart';
+import '../../feature/profile/presentation/screen/profile_screen.dart';
 
 class AppRouter {
   static Route<dynamic> generateRoute(RouteSettings settings) {

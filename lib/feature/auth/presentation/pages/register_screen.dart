@@ -4,8 +4,6 @@ import 'package:bazar_app/feature/auth/presentation/cubit/auth_state.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/input_field.dart';
-import '../widgets/or_divider.dart';
-import '../widgets/social_button.dart';
 
 class RegisterScreen extends StatefulWidget {
   const RegisterScreen({super.key});
@@ -39,6 +37,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
       );
     }
   }
+
+  //bibviub
 
   @override
   Widget build(BuildContext context) {
@@ -141,8 +141,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     BlocConsumer<AuthCubit, AuthState>(
                       listener: (context, state) {
                         if (state is AuthAuthenticated) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Account created successfully!'),
+                              backgroundColor: Colors.green,
+                            ),
+                          );
                           di.AppGetIt.navigationService.navigateAndRemoveUntil(
-                            '/home',
+                            '/login',
                           );
                         } else if (state is AuthError) {
                           ScaffoldMessenger.of(context).showSnackBar(

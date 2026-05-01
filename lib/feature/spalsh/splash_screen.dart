@@ -36,9 +36,8 @@ class _SplashScreenState extends State<SplashScreen> {
     final isOnboarded = prefs.getBool('onboarded') ?? false;
     final isLoggedIn = prefs.getBool('is_logged_in') ?? false;
 
-    if (!isOnboarded) {
-      Navigator.of(context).pushReplacementNamed(Routes.onboarding);
-    } else if (isLoggedIn) {
+    {}
+    if (isLoggedIn) {
       Navigator.of(context).pushReplacementNamed(Routes.home);
     } else {
       Navigator.of(context).pushReplacementNamed(Routes.login);

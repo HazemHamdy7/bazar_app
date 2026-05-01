@@ -55,11 +55,11 @@ class AuthRepositoryImpl implements AuthRepository {
 
       return Right(user);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.message, code: e.code) as Failure);
+      return Left(ServerFailure(message: e.message, code: e.code));
     } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message, code: e.code) as Failure);
+      return Left(CacheFailure(message: e.message, code: e.code));
     } catch (e) {
-      return Left(ServerFailure(message: e.toString(), code: -1) as Failure);
+      return Left(ServerFailure(message: e.toString(), code: -1));
     }
   }
 
@@ -100,11 +100,11 @@ class AuthRepositoryImpl implements AuthRepository {
 
       return Right(user);
     } on ServerException catch (e) {
-      return Left(ServerFailure(message: e.message, code: e.code) as Failure);
+      return Left(ServerFailure(message: e.message, code: e.code));
     } on CacheException catch (e) {
-      return Left(CacheFailure(message: e.message, code: e.code) as Failure);
+      return Left(CacheFailure(message: e.message, code: e.code));
     } catch (e) {
-      return Left(ServerFailure(message: e.toString(), code: -1) as Failure);
+      return Left(ServerFailure(message: e.toString(), code: -1));
     }
   }
 
@@ -114,7 +114,7 @@ class AuthRepositoryImpl implements AuthRepository {
       await localDataSource.clearAuthData();
       return Right(null);
     } catch (e) {
-      return Left(CacheFailure(message: e.toString(), code: -1) as Failure);
+      return Left(CacheFailure(message: e.toString(), code: -1));
     }
   }
 
@@ -124,28 +124,7 @@ class AuthRepositoryImpl implements AuthRepository {
       final isLoggedIn = localDataSource.isLoggedIn();
       return Right(isLoggedIn);
     } catch (e) {
-      return Left(CacheFailure(message: e.toString(), code: -1) as Failure);
+      return Left(CacheFailure(message: e.toString(), code: -1));
     }
   }
-}
-
-class CacheFailure {
-  final String message;
-  final int code;
-
-  CacheFailure({required this.message, required this.code});
-}
-
-class AuthFailure {
-  final String message;
-  final int code;
-
-  AuthFailure({required this.message, required this.code});
-}
-
-class ServerFailure {
-  final String message;
-  final int code;
-
-  ServerFailure({required this.message, required this.code});
 }
