@@ -1,0 +1,46 @@
+name: bazar_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  cupertino_icons: ^1.0.8
+
+  # State Management: Cubit/Bloc
+  flutter_bloc: ^8.1.3
+  bloc: ^8.1.4
+
+  # Dependency Injection
+  get_it: ^7.6.4
+
+  # Functional programming (Either, Option)
+  dartz: ^0.10.1
+
+  # HTTP client
+  dio: ^5.3.3
+
+
+  # Local Storage: Shared Preferences
+  shared_preferences: ^2.5.5
+
+  # Equatable for value equality
+  equatable: ^2.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+  flutter_lints: ^6.0.0
+
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
