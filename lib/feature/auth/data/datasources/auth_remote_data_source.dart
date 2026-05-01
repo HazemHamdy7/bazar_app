@@ -44,9 +44,13 @@ class AuthRemoteDataSource {
   /// Register new user
   Future<UserResponse> register(RegisterRequest request) async {
     try {
+      final payload = <String, dynamic>{
+        ...request.toJson(),
+        'avatar': 'https://picsum.photos/800',
+      };
       final response = await dio.post(
-        '/auth/register',
-        data: request.toJson(),
+        '/users/',
+        data: payload,
         options: Options(headers: {'Content-Type': 'application/json'}),
       );
 

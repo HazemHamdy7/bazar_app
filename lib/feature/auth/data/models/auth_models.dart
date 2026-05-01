@@ -5,16 +5,10 @@ class LoginRequest {
   final String email;
   final String password;
 
-  const LoginRequest({
-    required this.email,
-    required this.password,
-  });
+  const LoginRequest({required this.email, required this.password});
 
   Map<String, dynamic> toJson() {
-    return {
-      'email': email,
-      'password': password,
-    };
+    return {'email': email, 'password': password};
   }
 
   String toJsonString() => json.encode(toJson());
@@ -25,10 +19,7 @@ class LoginResponse {
   final String accessToken;
   final String refreshToken;
 
-  const LoginResponse({
-    required this.accessToken,
-    required this.refreshToken,
-  });
+  const LoginResponse({required this.accessToken, required this.refreshToken});
 
   factory LoginResponse.fromJson(Map<String, dynamic> json) {
     return LoginResponse(
@@ -42,10 +33,7 @@ class LoginResponse {
   }
 
   Map<String, dynamic> toJson() {
-    return {
-      'access_token': accessToken,
-      'refresh_token': refreshToken,
-    };
+    return {'access_token': accessToken, 'refresh_token': refreshToken};
   }
 }
 
@@ -96,14 +84,17 @@ class UserResponse {
   });
 
   factory UserResponse.fromJson(Map<String, dynamic> json) {
+    final createdAtRaw = json['createdAt'] ?? json['creationAt'];
     return UserResponse(
       id: json['id'] as int,
       email: json['email'] as String,
       name: json['name'] as String,
       phoneNumber: json['phoneNumber'] as String?,
-      profileImageUrl: json['profileImageUrl'] as String?,
+      profileImageUrl: (json['profileImageUrl'] ?? json['avatar']) as String?,
       isVerified: json['isVerified'] as bool? ?? false,
-      createdAt: DateTime.parse(json['createdAt'] as String),
+      createdAt: DateTime.parse(
+        (createdAtRaw ?? DateTime.now().toIso8601String()) as String,
+      ),
     );
   }
 
